@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Endereço Fiscal e Comercial em SC | Virtual Connect BC</title>
+<meta name="description" content="Endereço fiscal e comercial em Santa Catarina, com recebimento de correspondências e atendimento especializado. Opções em Balneário Camboriú, Itajaí e Joinville.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#003847">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrol:#003847;      /* autoridade: cabeçalho, hero, títulos */
+    --inst:#005C73;        /* azul institucional: seleção */
+    --blue:#087F9B;        /* azul de destaque: botões e interação */
+    --blue-l:#6CCBE0;      /* tom claro do destaque, só sobre fundo escuro */
+    --white:#FFFFFF; --bg:#F6F8F9; --muted:#667781;
+    --line:#DCE4E8; --line-2:#C3CFD6; --tint:#EEF6F8; --err:#B42318;
+    --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(0,56,71,.05),0 2px 8px rgba(0,56,71,.04);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--petrol);font-family:var(--font);font-size:16px;line-height:1.5;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+  button,input{font:inherit;color:inherit}
+  .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+  svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- topo ---------- */
+  .top{background:var(--petrol);color:#fff;padding-top:env(safe-area-inset-top);position:relative}
+  .top .row{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand b{letter-spacing:.2em;font-weight:800;font-size:14px;white-space:nowrap}
+  .brand i{width:1px;height:24px;background:rgba(255,255,255,.28);display:block;flex:none}
+  .brand span{font-size:12px;line-height:1.25;color:#A9C3CB}
+  .prog{font-size:13px;font-weight:700;letter-spacing:.08em;white-space:nowrap;color:#A9C3CB}
+  .prog em{font-style:normal;color:#fff}
+  .pbar{height:4px;background:rgba(255,255,255,.14)}
+  .pbar i{display:block;height:100%;width:33.333%;background:var(--blue-l);border-radius:0 2px 2px 0;transition:width .35s ease}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--petrol);color:#fff;padding:26px 0 30px}
+  .hero .in{max-width:960px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9C3CB;margin:0 0 14px}
+  h1{font-size:clamp(26px,6.9vw,44px);line-height:1.12;letter-spacing:-.022em;font-weight:800;margin:0 0 14px;max-width:760px}
+  h1 mark{background:none;color:var(--blue-l);display:inline}
+  .hero p.sub{font-size:clamp(15px,3.9vw,18px);line-height:1.5;color:#C5D8DE;margin:0;max-width:600px}
+  .benefits{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:12px;max-width:860px}
+  .benefits li{display:flex;gap:12px;align-items:flex-start}
+  .benefits svg.ic{color:var(--blue-l);margin-top:1px}
+  .benefits b{display:block;font-size:14.5px;font-weight:700;line-height:1.3;color:#fff}
+  .benefits span{display:block;font-size:13px;line-height:1.35;color:#A9C3CB}
+
+  /* ---------- quiz ---------- */
+  main{flex:1}
+  .quiz{padding:28px 0 24px}
+  .step[hidden]{display:none}
+  .step{animation:in .28s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.step{animation:none}.pbar i{transition:none}}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+  h2{font-size:clamp(23px,6vw,30px);line-height:1.18;letter-spacing:-.015em;font-weight:800;margin:0 0 8px;outline:none}
+  .help{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .group-title{font-size:16px;font-weight:800;letter-spacing:-.005em;margin:26px 0 12px}
+
+  .opts{display:grid;gap:10px;margin:18px 0 0;padding:0;border:0;min-width:0}
+  .opt,.chip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .opt input,.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .opt-body{display:block;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 56px 14px 16px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,background .15s}
+  .opt-body strong{display:block;font-size:16.5px;font-weight:700;line-height:1.3}
+  .opt-body small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .dot{position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:-12px;border:1.5px solid var(--line-2);border-radius:50%;background:#fff;transition:all .15s}
+  .dot:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .15s}
+  .opt:hover .opt-body{border-color:var(--line-2)}
+  .opt input:checked + .opt-body{border-color:var(--inst);box-shadow:0 0 0 1px var(--inst);background:var(--tint)}
+  .opt input:checked ~ .dot{background:var(--inst);border-color:var(--inst)}
+  .opt input:checked ~ .dot:after{transform:rotate(45deg) scale(1)}
+  .opt input:focus-visible + .opt-body,.chip input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0;min-width:0}
+  .chip span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);font-weight:600;font-size:14.5px;line-height:1.25;transition:all .15s}
+  .chip:hover span{border-color:var(--line-2)}
+  .chip input:checked + span{background:var(--inst);border-color:var(--inst);color:#fff}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;cursor:pointer;margin-top:24px;transition:background .15s,transform .05s,opacity .15s}
+  .btn:hover{background:var(--inst)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .btn[disabled]:hover{background:var(--blue)}
+  .back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:14px 0 6px;margin-top:6px;color:var(--muted);font-weight:700;cursor:pointer}
+  .back:hover{color:var(--petrol)}
+  .note{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+
+  /* resumo das respostas (etapa 3) */
+  .recap{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .recap li{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--tint);border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--inst)}
+  .recap li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+  .field{display:block;margin:0 0 16px}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin-bottom:6px}
+  .field label small{font-weight:600;font-size:12px;color:var(--muted);background:#E9EFF2;border-radius:999px;padding:1px 8px}
+  .field input{width:100%;height:54px;padding:0 16px;font-size:16px;background:#fff;border:1px solid var(--line-2);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .field input::placeholder{color:#8FA0A9}
+  .field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,127,155,.22)}
+  .field.bad input{border-color:var(--err)}
+  .err{display:none;color:var(--err);font-size:13px;font-weight:600;margin-top:6px}
+  .field.bad .err{display:block}
+  .consent{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .formerr{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#FEF3F2;color:var(--err);font-size:14px;font-weight:600}
+  .formerr.show{display:block}
+  .trust{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+  .trust li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+  .trust svg.ic{width:18px;height:18px;color:var(--blue)}
+
+  .debug{margin-top:20px;padding:14px;border:1px dashed var(--blue);border-radius:10px;background:#fff;font-size:13px}
+  .debug pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font-size:12px}
+
+  footer{padding:22px 20px calc(26px + env(safe-area-inset-bottom));max-width:960px;width:100%;margin:0 auto;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+  footer b{color:var(--petrol);font-weight:700}
+  footer a{color:var(--inst);margin-right:14px}
+
+  /* etapas 2 e 3 não mostram o hero */
+  body:not([data-step="1"]) .hero{display:none}
+  body:not([data-step="1"]) .quiz{padding-top:26px}
+
+  @media (min-width:720px){
+    .hero{padding:44px 0 48px}
+    .eyebrow{margin-bottom:18px}
+    h1{margin-bottom:18px}
+    .benefits{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;padding-top:24px}
+    .benefits b{font-size:15px}
+    .benefits span{font-size:13.5px}
+    .quiz{padding-top:44px}
+  }
+  @media (max-width:480px){
+    .brand span,.brand i{display:none}
+    .hero{padding:20px 0 22px}
+    .eyebrow{font-size:10.5px;letter-spacing:.08em;margin-bottom:10px}
+    h1{margin-bottom:12px}
+    .hero p.sub{font-size:14.5px}
+    .benefits{margin-top:16px;padding-top:14px;gap:9px}
+    .quiz{padding-top:22px}
+  }
+</style>
+</head>
+<body data-step="1">
+
+<header class="top">
+  <div class="row">
+    <div class="brand"><b>VIRTUAL CONNECT</b><i></i><span>Endereço fiscal e comercial<br>Santa Catarina</span></div>
+    <div class="prog" aria-hidden="true"><em id="pnum">01</em> / 03</div>
+  </div>
+  <div class="pbar" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="pbarwrap"><i id="pbar"></i></div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="in">
+    <p class="eyebrow">Endereço fiscal e comercial em Santa Catarina</p>
+    <h1>Tenha um endereço comercial de verdade para sua empresa. <mark>Sem precisar alugar um escritório.</mark></h1>
+    <p class="sub">Formalize ou atualize o endereço do seu CNPJ com uma estrutura empresarial em Santa Catarina, recebimento de correspondências e atendimento especializado.</p>
+    <ul class="benefits">
+      <li>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><b>Endereço fiscal e comercial</b><span>Para abertura ou atualização do CNPJ.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div><b>Recebimento de correspondências</b><span>Mais praticidade para sua empresa.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 9h5a1 1 0 011 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>
+        <div><b>Estrutura empresarial em SC</b><span>Opções em Balneário Camboriú, Itajaí e Joinville.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <div class="quiz">
+    <div class="wrap">
+      <noscript><p>Ative o JavaScript para continuar.</p></noscript>
+      <form id="quiz" novalidate autocomplete="on">
+
+        <!-- ETAPA 1 -->
+        <section class="step" data-n="1">
+          <p class="kicker">Etapa 01 de 03</p>
+          <h2 tabindex="-1">Sua empresa já possui CNPJ?</h2>
+          <fieldset class="opts">
+            <legend class="sr">Situação do CNPJ</legend>
+            <label class="opt"><input type="radio" name="perfil" value="cnpj_ativo" data-label="Sim, já tenho CNPJ"><span class="opt-body"><strong>Sim, já tenho CNPJ</strong><small>Quero contratar ou atualizar meu endereço.</small></span><span class="dot"></span></label>
+            <label class="opt"><input type="radio" name="perfil" value="mei" data-label="Sou MEI"><span class="opt-body"><strong>Sou MEI</strong><small>Preciso de um endereço para meu negócio.</small></span><span class="dot"></span></label>
+            <label class="opt"><input type="radio" name="perfil" value="abrindo" data-label="Ainda vou abrir minha empresa"><span class="opt-body"><strong>Ainda vou abrir minha empresa</strong><small>Quero começar com um endereço profissional.</small></span><span class="dot"></span></label>
+          </fieldset>
+          <p class="note">Leva menos de 1 minuto. Sem compromisso.</p>
+        </section>
+
+        <!-- ETAPA 2 -->
+        <section class="step" data-n="2" hidden>
+          <p class="kicker">Etapa 02 de 03</p>
+          <h2 tabindex="-1">O que sua empresa precisa neste momento?</h2>
+          <fieldset class="opts">
+            <legend class="sr">Necessidade</legend>
+            <label class="opt"><input type="radio" name="uso" value="fiscal" data-label="Contratar um endereço fiscal"><span class="opt-body"><strong>Contratar um endereço fiscal</strong><small>Para abertura ou atualização do CNPJ.</small></span><span class="dot"></span></label>
+            <label class="opt"><input type="radio" name="uso" value="comercial" data-label="Ter um endereço comercial"><span class="opt-body"><strong>Ter um endereço comercial</strong><small>Para apresentar um endereço profissional.</small></span><span class="dot"></span></label>
+            <label class="opt"><input type="radio" name="uso" value="correspondencia" data-label="Receber correspondências"><span class="opt-body"><strong>Receber correspondências</strong><small>Para centralizar documentos e comunicações.</small></span><span class="dot"></span></label>
+            <label class="opt"><input type="radio" name="uso" value="endereco_e_sala" data-label="Endereço e espaço físico"><span class="opt-body"><strong>Endereço e espaço físico</strong><small>Também tenho interesse em salas ou coworking.</small></span><span class="dot"></span></label>
+          </fieldset>
+
+          <p class="group-title">Quando pretende contratar?</p>
+          <fieldset class="chips">
+            <legend class="sr">Prazo</legend>
+            <label class="chip"><input type="radio" name="prazo" value="imediato" data-label="O quanto antes"><span>O quanto antes</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="30_dias" data-label="Nos próximos 30 dias"><span>Nos próximos 30 dias</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="meses" data-label="Nos próximos meses"><span>Nos próximos meses</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="pesquisando" data-label="Estou pesquisando opções"><span>Estou pesquisando opções</span></label>
+          </fieldset>
+
+          <button type="button" class="btn" id="next2" disabled>CONTINUAR →</button>
+          <button type="button" class="back" data-back>← Voltar</button>
+        </section>
+
+        <!-- ETAPA 3 -->
+        <section class="step" data-n="3" hidden>
+          <p class="kicker">Etapa 03 de 03</p>
+          <h2 tabindex="-1">Seu próximo passo para ter um endereço empresarial em SC.</h2>
+          <p class="help">Preencha seus dados para receber as opções disponíveis e entender qual solução faz mais sentido para sua empresa.</p>
+          <ul class="recap" id="recap" aria-label="Suas respostas"></ul>
+
+          <div class="field" id="f-nome">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" maxlength="80">
+            <div class="err">Informe seu nome.</div>
+          </div>
+          <div class="field" id="f-wpp">
+            <label for="wpp">WhatsApp com DDD</label>
+            <input id="wpp" name="wpp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="16">
+            <div class="err">Informe um WhatsApp válido com DDD.</div>
+          </div>
+          <div class="field" id="f-cidade">
+            <label for="cidade">Cidade/UF da empresa <small>opcional</small></label>
+            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba/PR" maxlength="60">
+          </div>
+
+          <div class="formerr" id="formerr" role="alert"></div>
+          <button type="submit" class="btn" id="send">RECEBER MINHAS OPÇÕES →</button>
+          <p class="consent">Seus dados serão utilizados para atendimento sobre os serviços da Virtual Connect.</p>
+
+          <ul class="trust">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atendimento especializado</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Informações sem compromisso</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soluções para diferentes perfis de empresa</li>
+          </ul>
+
+          <button type="button" class="back" data-back>← Voltar</button>
+          <div id="debug"></div>
+        </section>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer id="footer">
+  <b>Virtual Connect BC</b><br>
+  Endereço Fiscal e Comercial em Santa Catarina.
+  <div id="footlinks"></div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ CONFIGURAÇÃO (preencher antes de publicar) ============ */
+  var CONFIG = {
+    WHATSAPP_NUMBER: '5547992153971',   // só dígitos, com 55 + DDD
+    PIXEL_ID: '1224325994805296',       // ID do Pixel da Meta (nunca colocar o Access Token aqui)
+    WEBHOOK_URL: '',       // opcional: Kommo/GHL/Apps Script que recebe o lead em JSON
+    PRIVACY_URL: '',       // opcional: link da Política de Privacidade (aparece no rodapé quando preenchido)
+    INSTITUTIONAL_URL: '', // opcional: link institucional (aparece no rodapé quando preenchido)
+    SOURCE: 'lp_quiz_endereco_fiscal',
+    BRAND: 'Virtual Connect BC',
+    REDIRECT_TIMEOUT_MS: 800
+  };
+  /* ==================================================================== */
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var form = $('#quiz'), steps = $$('.step'), pbar = $('#pbar'), pbarWrap = $('#pbarwrap'), pnum = $('#pnum');
+  var cur = 1, seen = {}, sending = false;
+  var debugMode = /[?&]debug=1/.test(location.search);
+  var BTN_LABEL = 'RECEBER MINHAS OPÇÕES →';
+
+  /* ---------- Rodapé: links só aparecem quando houver URL oficial ---------- */
+  (function () {
+    var box = $('#footlinks'), html = '';
+    function ok(u) { return /^https?:\/\//i.test(u); }
+    if (ok(CONFIG.PRIVACY_URL)) html += '<a href="' + CONFIG.PRIVACY_URL + '" rel="noopener">Política de Privacidade</a>';
+    if (ok(CONFIG.INSTITUTIONAL_URL)) html += '<a href="' + CONFIG.INSTITUTIONAL_URL + '" rel="noopener">Institucional</a>';
+    box.innerHTML = html;
+  })();
+
+  /* ---------- Atribuição: UTMs, fbclid, cookies da Meta ---------- */
+  var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+  function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function readAttr() {
+    var out = {}, p = new URLSearchParams(location.search), saved = {}, any = false;
+    try { saved = JSON.parse(load('vc_attr') || '{}'); } catch (e) {}
+    ATTR_KEYS.forEach(function (k) { var v = p.get(k); if (v) { out[k] = v; any = true; } });
+    if (any) { store('vc_attr', JSON.stringify(out)); return out; }
+    return saved;
+  }
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  var attr = readAttr();
+
+  /* ---------- Meta Pixel (só carrega se houver ID) ---------- */
+  if (CONFIG.PIXEL_ID) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  window.dataLayer = window.dataLayer || [];
+  function track(name, data, opts, custom) {
+    try {
+      if (window.fbq) { custom ? fbq('trackCustom', name, data || {}, opts || {}) : fbq('track', name, data || {}, opts || {}); }
+      window.dataLayer.push(Object.assign({ event: name }, data || {}));
+    } catch (e) {}
+  }
+
+  /* ---------- Navegação entre etapas ---------- */
+  function goTo(n) {
+    cur = n;
+    steps.forEach(function (s) { s.hidden = Number(s.dataset.n) !== n; });
+    document.body.dataset.step = n;
+    pnum.textContent = '0' + n;
+    pbar.style.width = (n / 3 * 100) + '%';
+    pbarWrap.setAttribute('aria-valuenow', n);
+    if (n === 3) fillRecap();
+    if (!seen[n]) { seen[n] = true; track('QuizStep', { step: n }, null, true); }
+    window.scrollTo(0, 0);
+    var h = $('.step[data-n="' + n + '"] h2'); if (h) h.focus({ preventScroll: true });
+  }
+  function val(name) { var el = $('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function lab(name) { var el = $('input[name="' + name + '"]:checked'); return el ? el.dataset.label : ''; }
+  function fillRecap() {
+    var box = $('#recap'); box.innerHTML = '';
+    ['perfil', 'uso', 'prazo'].forEach(function (k) {
+      var t = lab(k); if (!t) return;
+      var li = document.createElement('li'); li.textContent = t; box.appendChild(li);
+    });
+  }
+
+  $$('input[name="perfil"]').forEach(function (i) { i.addEventListener('change', function () { setTimeout(function () { goTo(2); }, 180); }); });
+  function check2() { $('#next2').disabled = !(val('uso') && val('prazo')); }
+  $$('input[name="uso"],input[name="prazo"]').forEach(function (i) { i.addEventListener('change', check2); });
+  $('#next2').addEventListener('click', function () { if (val('uso') && val('prazo')) goTo(3); });
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { goTo(Math.max(1, cur - 1)); }); });
+
+  /* ---------- Campos ---------- */
+  var wpp = $('#wpp');
+  wpp.addEventListener('input', function () {
+    var d = wpp.value.replace(/\D/g, '').slice(0, 11), o = d;
+    if (d.length > 6) o = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6);
+    else if (d.length > 2) o = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    else if (d.length) o = '(' + d;
+    wpp.value = o;
+  });
+  function phoneDigits(v) {
+    var d = String(v).replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    return d;
+  }
+  function phoneOk(d) { return (d.length === 10 || (d.length === 11 && d[2] === '9')) && Number(d.slice(0, 2)) >= 11; }
+  function setBad(id, bad) { $(id).classList.toggle('bad', !!bad); }
+
+  /* ---------- Qualificação ---------- */
+  function score(perfil, prazo) {
+    if (prazo === 'pesquisando') return 'frio';
+    if (prazo === 'meses') return 'morno';
+    return 'quente';   // imediato ou 30 dias (perfil nunca desqualifica)
+  }
+  function code() {
+    var a = new Uint8Array(4), s = '';
+    try { crypto.getRandomValues(a); a.forEach(function (x) { s += x.toString(36); }); } catch (e) { s = Math.random().toString(36).slice(2); }
+    return 'VC-' + s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  }
+
+  /* ---------- Envio ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var nome = $('#nome').value.trim(), d = phoneDigits(wpp.value), cidade = $('#cidade').value.trim();
+    var errBox = $('#formerr'); errBox.classList.remove('show');
+    var okNome = nome.length >= 2 && /[A-Za-zÀ-ÿ]/.test(nome), okFone = phoneOk(d);
+    setBad('#f-nome', !okNome); setBad('#f-wpp', !okFone);
+    if (!okNome || !okFone) { (okNome ? wpp : $('#nome')).focus(); return; }
+    if (!val('perfil') || !val('uso') || !val('prazo')) { goTo(!val('perfil') ? 1 : 2); return; }
+
+    sending = true; var btn = $('#send'); btn.disabled = true; btn.textContent = 'Abrindo o WhatsApp…';
+
+    var c = code(), tier = score(val('perfil'), val('prazo')), eid = 'lead_' + c + '_' + Date.now();
+    var fbc = cookie('_fbc') || (attr.fbclid ? 'fb.1.' + Date.now() + '.' + attr.fbclid : '');
+    var payload = {
+      code: c, created_at: new Date().toISOString(), source: CONFIG.SOURCE, brand: CONFIG.BRAND,
+      nome: nome, whatsapp: '55' + d, cidade_uf: cidade,
+      perfil: val('perfil'), uso: val('uso'), prazo: val('prazo'),
+      interesse: val('uso') === 'endereco_e_sala' ? 'endereco_fiscal + sala' : 'endereco_fiscal',
+      score: tier,
+      utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
+      utm_content: attr.utm_content || '', utm_term: attr.utm_term || '', fbclid: attr.fbclid || '', gclid: attr.gclid || '',
+      fbp: cookie('_fbp'), fbc: fbc, event_id: eid, page_url: location.href.split('#')[0], referrer: document.referrer
+    };
+
+    // Eventos só no envio (nunca no carregamento). Sem dados pessoais no Pixel do navegador.
+    track('Lead', { content_name: 'Quiz Endereço Fiscal', lead_score: tier, perfil: payload.perfil, uso: payload.uso, prazo: payload.prazo }, { eventID: eid });
+    if (tier === 'quente') track('LeadQualificado', { lead_score: tier, perfil: payload.perfil, prazo: payload.prazo }, { eventID: eid + '_q' }, true);
+
+    var linhas = [
+      'Olá! Sou ' + nome + '. Respondi o quiz de endereço fiscal no site.',
+      '• Situação: ' + lab('perfil'),
+      '• Preciso: ' + lab('uso'),
+      '• Prazo: ' + lab('prazo')
+    ];
+    if (cidade) linhas.push('• Cidade: ' + cidade);
+    linhas.push('Código: ' + c);
+    var waUrl = 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(linhas.join('\n'));
+
+    // Modo de teste: sem número configurado (ou ?debug=1) mostra o resultado em vez de redirecionar.
+    if (!CONFIG.WHATSAPP_NUMBER || debugMode) {
+      var box = $('#debug');
+      box.innerHTML = '<div class="debug"><b>Modo de teste, nada foi enviado.</b> ' + (CONFIG.WHATSAPP_NUMBER ? '' : 'WHATSAPP_NUMBER ainda não foi configurado. ') + 'Dados que seguiriam para o CRM:<pre></pre><a href="#" id="wa-test">Link do WhatsApp</a></div>';
+      $('pre', box).textContent = JSON.stringify(payload, null, 2) + '\n\n' + decodeURIComponent(waUrl.split('?text=')[1]);
+      if (CONFIG.WHATSAPP_NUMBER) $('#wa-test', box).href = waUrl; else $('#wa-test', box).remove();
+      btn.disabled = false; btn.textContent = BTN_LABEL; sending = false;
+      window.__lastPayload = payload;
+      return;
+    }
+
+    var posted = Promise.resolve();
+    if (CONFIG.WEBHOOK_URL) {
+      try {
+        posted = fetch(CONFIG.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(function () {});
+      } catch (err) {}
+    }
+    var timeout = new Promise(function (r) { setTimeout(r, CONFIG.REDIRECT_TIMEOUT_MS); });
+    Promise.race([posted, timeout]).then(function () { location.href = waUrl; });
+  });
+})();
+</script>
+</body>
+</html>
