@@ -425,7 +425,6 @@
       '• Prazo: ' + lab('prazo')
     ];
     if (cidade) linhas.push('• Cidade: ' + cidade);
-    linhas.push('Código: ' + c);
     var waUrl = 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(linhas.join('\n'));
 
     // Modo de teste: sem número configurado (ou ?debug=1) mostra o resultado em vez de redirecionar.
