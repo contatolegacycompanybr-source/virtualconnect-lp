@@ -7,6 +7,19 @@
 <meta name="description" content="Endereço fiscal e comercial em Santa Catarina, com recebimento de correspondências e atendimento especializado. Opções em Balneário Camboriú, Itajaí e Joinville.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#003847">
+<!-- Google tag (gtag.js): carregada uma única vez. Destinos: G-DY1W5VYZRW e Google Ads AW-622184800 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DY1W5VYZRW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  /* Consentimento: a página não tem banner/CMP e o Pixel da Meta já carrega direto, então o padrão é 'granted'.
+     Se um banner/CMP for instalado, troque para 'denied' aqui e chame gtag('consent','update',{...}) quando o visitante aceitar. */
+  var VC_GOOGLE_CONSENT = 'granted';
+  gtag('consent', 'default', { ad_storage: VC_GOOGLE_CONSENT, ad_user_data: VC_GOOGLE_CONSENT, ad_personalization: VC_GOOGLE_CONSENT, analytics_storage: VC_GOOGLE_CONSENT });
+  gtag('js', new Date());
+  gtag('config', 'G-DY1W5VYZRW');
+  gtag('config', 'AW-622184800');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -280,6 +293,7 @@
     WEBHOOK_URL: '',       // opcional: Kommo/GHL/Apps Script que recebe o lead em JSON
     PRIVACY_URL: '',       // opcional: link da Política de Privacidade (aparece no rodapé quando preenchido)
     INSTITUTIONAL_URL: '', // opcional: link institucional (aparece no rodapé quando preenchido)
+    GADS_CONVERSION: 'AW-622184800/EGe0CMP6uMcdEOCS16gC',  // Google Ads: Lead | Endereço Fiscal | LP Quiz
     SOURCE: 'lp_quiz_endereco_fiscal',
     BRAND: 'Virtual Connect BC',
     REDIRECT_TIMEOUT_MS: 800
@@ -289,7 +303,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var form = $('#quiz'), steps = $$('.step'), pbar = $('#pbar'), pbarWrap = $('#pbarwrap'), pnum = $('#pnum');
-  var cur = 1, seen = {}, sending = false;
+  var cur = 1, seen = {}, sending = false, gadsFired = {};
   var debugMode = /[?&]debug=1/.test(location.search);
   var BTN_LABEL = 'RECEBER MINHAS OPÇÕES →';
 
@@ -303,7 +317,7 @@
   })();
 
   /* ---------- Atribuição: UTMs, fbclid, cookies da Meta ---------- */
-  var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+  var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'gbraid', 'wbraid'];
   function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function readAttr() {
@@ -410,7 +424,7 @@
       interesse: val('uso') === 'endereco_e_sala' ? 'endereco_fiscal + sala' : 'endereco_fiscal',
       score: tier,
       utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
-      utm_content: attr.utm_content || '', utm_term: attr.utm_term || '', fbclid: attr.fbclid || '', gclid: attr.gclid || '',
+      utm_content: attr.utm_content || '', utm_term: attr.utm_term || '', fbclid: attr.fbclid || '', gclid: attr.gclid || '', gbraid: attr.gbraid || '', wbraid: attr.wbraid || '',
       fbp: cookie('_fbp'), fbc: fbc, event_id: eid, page_url: location.href.split('#')[0], referrer: document.referrer
     };
 
@@ -438,6 +452,21 @@
       return;
     }
 
+    // Google Ads: conversão "Lead | Endereço Fiscal | LP Quiz".
+    // Só chega aqui com o formulário validado e fora do modo de teste, no mesmo envio do Lead da Meta (mesmo event_id).
+    // O redirecionamento aguarda o callback do gtag (limitado ao mesmo timeout) para a conversão não se perder na troca de página.
+    var gadsFlushed = new Promise(function (resolve) {
+      var done = false;
+      function fin() { if (!done) { done = true; resolve(); } }
+      setTimeout(fin, CONFIG.REDIRECT_TIMEOUT_MS);
+      try {
+        if (typeof gtag === 'function' && !gadsFired[eid]) {
+          gadsFired[eid] = true;
+          gtag('event', 'conversion', { send_to: CONFIG.GADS_CONVERSION, transaction_id: eid, event_callback: fin });
+        } else { fin(); }
+      } catch (err) { fin(); }
+    });
+
     var posted = Promise.resolve();
     if (CONFIG.WEBHOOK_URL) {
       try {
@@ -445,7 +474,7 @@
       } catch (err) {}
     }
     var timeout = new Promise(function (r) { setTimeout(r, CONFIG.REDIRECT_TIMEOUT_MS); });
-    Promise.race([posted, timeout]).then(function () { location.href = waUrl; });
+    Promise.all([Promise.race([posted, timeout]), gadsFlushed]).then(function () { location.href = waUrl; });
   });
 })();
 </script>
